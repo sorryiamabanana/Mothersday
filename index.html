@@ -1,0 +1,299 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Mother's Day</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap');
+
+        body {
+            background-color: #000;
+            color: #fff;
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            touch-action: manipulation;
+        }
+
+        .neon-pink {
+            color: #ff2d75;
+            text-shadow: 0 0 10px #ff2d75, 0 0 20px #ff2d75;
+        }
+
+        .neon-dim {
+            color: rgba(255, 255, 255, 0.7);
+            text-shadow: 0 0 5px rgba(255, 255, 255, 0.2);
+        }
+
+        /* Animation Classes */
+        .fade-in {
+            animation: fadeIn 1.2s forwards ease-out;
+        }
+
+        .fade-out {
+            animation: fadeOut 0.8s forwards ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeOut {
+            from { opacity: 1; transform: translateY(0); }
+            to { opacity: 0; transform: translateY(-15px); }
+        }
+
+        /* Cat Button Styles */
+        .cat-button {
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            background: none;
+            border: none;
+            outline: none;
+        }
+
+        .cat-eye {
+            animation: blink 4s infinite;
+            transform-origin: center;
+        }
+
+        @keyframes blink {
+            0%, 90%, 100% { transform: scaleY(1); }
+            95% { transform: scaleY(0.1); }
+        }
+
+        .scene {
+            position: absolute;
+            width: 100%;
+            padding: 2rem;
+            text-align: center;
+            max-width: 650px;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .active-scene {
+            display: flex !important;
+        }
+
+        .continue-hint {
+            opacity: 0;
+            transition: opacity 1.5s ease;
+        }
+
+        .visible {
+            opacity: 1;
+        }
+
+        .neon-purple-btn {
+            background: #000;
+            border: 2px solid #b026ff;
+            color: #b026ff;
+            padding: 14px 32px;
+            border-radius: 12px;
+            font-weight: 700;
+            box-shadow: 0 0 15px #b026ff;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.9rem;
+        }
+
+        .neon-purple-btn:hover {
+            background: #b026ff;
+            color: #000;
+            box-shadow: 0 0 35px #b026ff;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="canvas" class="fixed inset-0 pointer-events-none"></canvas>
+
+    <!-- Scene 1: Initial Button -->
+    <div id="scene-1" class="scene active-scene">
+        <button class="cat-button" onclick="handleInitialBurst()">
+            <svg width="120" height="120" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M20 40 L35 15 L50 35" fill="black" stroke="white" stroke-width="2"/>
+                <path d="M80 40 L65 15 L50 35" fill="black" stroke="white" stroke-width="2"/>
+                <circle cx="50" cy="55" r="35" fill="black" stroke="white" stroke-width="2"/>
+                <ellipse class="cat-eye" cx="35" cy="50" rx="4" ry="6" fill="white"/>
+                <ellipse class="cat-eye" cx="65" cy="50" rx="4" ry="6" fill="white"/>
+                <path d="M47 62 L53 62 L50 66 Z" fill="#ffb7c5"/>
+                <line x1="25" y1="60" x2="10" y2="58" stroke="white" stroke-width="1"/>
+                <line x1="25" y1="65" x2="10" y2="68" stroke="white" stroke-width="1"/>
+                <line x1="75" y1="60" x2="90" y2="58" stroke="white" stroke-width="1"/>
+                <line x1="75" y1="65" x2="90" y2="68" stroke="white" stroke-width="1"/>
+            </svg>
+            <div class="mt-4 text-xs tracking-widest uppercase opacity-80" style="text-shadow: 0 0 5px white;">click</div>
+        </button>
+    </div>
+
+    <!-- Scene 2: Happy Mother's Day -->
+    <div id="scene-2" class="scene" onclick="nextScene()">
+        <h1 class="text-4xl md:text-6xl font-bold neon-pink mb-4">HAPPY MOTHER'S DAY</h1>
+        <p id="hint-1" class="continue-hint text-sm neon-dim mt-8">tap to continue</p>
+    </div>
+
+    <!-- Scene 3: First text block -->
+    <div id="scene-3" class="scene" onclick="nextScene()">
+        <p class="text-lg md:text-xl leading-relaxed mb-6">
+            I don’t say these things often, but I hope you know I’ve always loved you a lot, even in moments when we didn’t understand each other well.
+        </p>
+        <p class="text-lg md:text-xl leading-relaxed">
+            I think I grew up learning how to deal with most things on my own. Studies, stress, routines, emotions... somewhere along the way it just became normal for me to handle things quietly and not ask for much. Sometimes I wonder if I got a little too good at that.
+        </p>
+        <p id="hint-2" class="continue-hint text-sm neon-dim mt-12">tap to continue</p>
+    </div>
+
+    <!-- Scene 4: Second text block -->
+    <div id="scene-4" class="scene" onclick="nextScene()">
+        <p class="text-lg md:text-xl leading-relaxed mb-6">
+            But still, the small things you do stay with me more than you probably realize. Even when you help me in little ways or worry about me for a moment, I notice it and hold onto it.
+        </p>
+        <p class="text-lg md:text-xl leading-relaxed">
+            And honestly, after all, this is your first time living life too. I know you carry a lot inside yourself, even when you don’t say it. I know life hasn’t always been easy for you either.
+        </p>
+        <p id="hint-3" class="continue-hint text-sm neon-dim mt-12">tap to continue</p>
+    </div>
+
+    <!-- Scene 5: Third text block -->
+    <div id="scene-5" class="scene" onclick="nextScene()">
+        <p class="text-md md:text-lg italic opacity-60 mb-4">I know I’m not very impressive,</p>
+        <p class="text-lg md:text-xl leading-relaxed mb-6">
+            You may not realize it, but even the small things you do stay with me. A plate of food, asking if I ate, helping with something when I’m tired—I notice all of it more than I say.
+        </p>
+        <p class="text-lg md:text-xl leading-relaxed mb-6">
+            I don’t think children ever really stop wanting their mother’s softness, no matter how old they get. But despite everything, I’ve never stopped loving you or wanting to make you proud.
+        </p>
+        <p class="text-xl md:text-2xl font-semibold neon-pink mt-4">
+            I hope one day you’ll understand me a bit better too.<br>Happy Mother’s Day 
+        </p>
+        <p id="hint-4" class="continue-hint text-sm neon-dim mt-8">tap to continue</p>
+    </div>
+
+    <!-- Final Scene: Link Button -->
+    <div id="scene-6" class="scene">
+        <a href="https://photos.app.goo.gl/sFeeafnLLyYgcjM38" target="_blank" class="neon-purple-btn">press me</a>
+    </div>
+
+    <script>
+        let currentScene = 1;
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        class Particle {
+            constructor(x, y) {
+                this.x = x;
+                this.y = y;
+                this.size = Math.random() * 4 + 2;
+                this.speedX = (Math.random() - 0.5) * 15;
+                this.speedY = (Math.random() - 0.5) * 15;
+                this.color = `hsl(${Math.random() * 360}, 80%, 70%)`;
+                this.gravity = 0.15;
+                this.life = 1;
+                this.decay = Math.random() * 0.02 + 0.01;
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                this.speedY += this.gravity;
+                this.life -= this.decay;
+            }
+            draw() {
+                ctx.fillStyle = this.color;
+                ctx.globalAlpha = this.life;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function handleInitialBurst() {
+            const rect = document.querySelector('.cat-button').getBoundingClientRect();
+            const centerX = rect.left + rect.width / 2;
+            const centerY = rect.top + rect.height / 2;
+
+            for (let i = 0; i < 150; i++) {
+                particles.push(new Particle(centerX, centerY));
+            }
+            
+            const currentEl = document.getElementById('scene-1');
+            currentEl.classList.add('fade-out');
+            
+            setTimeout(() => {
+                currentEl.classList.remove('active-scene', 'fade-out');
+                showScene(2);
+                animate();
+            }, 800);
+        }
+
+        function showScene(id) {
+            currentScene = id;
+            const el = document.getElementById(`scene-${id}`);
+            el.classList.add('active-scene', 'fade-in');
+            
+            const hint = document.getElementById(`hint-${id - 1}`);
+            if (hint) {
+                setTimeout(() => hint.classList.add('visible'), 2500);
+            }
+        }
+
+        function nextScene() {
+            const nextIdx = currentScene + 1;
+            const currentEl = document.getElementById(`scene-${currentScene}`);
+            
+            if (document.getElementById(`scene-${nextIdx}`)) {
+                currentEl.classList.remove('fade-in');
+                currentEl.classList.add('fade-out');
+
+                setTimeout(() => {
+                    currentEl.style.display = 'none';
+                    currentEl.classList.remove('active-scene', 'fade-out');
+                    showScene(nextIdx);
+                }, 800);
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = 0; i < particles.length; i++) {
+                particles[i].update();
+                particles[i].draw();
+                if (particles[i].life <= 0) {
+                    particles.splice(i, 1);
+                    i--;
+                }
+            }
+            if (particles.length > 0) {
+                requestAnimationFrame(animate);
+            }
+        }
+    </script>
+</body>
+</html>
+
+```
+
